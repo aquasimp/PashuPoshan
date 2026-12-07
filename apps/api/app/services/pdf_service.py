@@ -39,7 +39,7 @@ def generate_qr_image_bytes(data: str) -> io.BytesIO:
 
 def generate_analysis_pdf(analysis_data: Dict[str, Any], lang: str = "en") -> str:
     """
-    Generates a bilingual, branded FeedShield Analysis & Quality Certificate PDF.
+    Generates a bilingual, branded PashuPoshan Analysis & Quality Certificate PDF.
     Saves to settings.REPORTS_DIR and returns the file path.
     """
     sample_id = analysis_data.get("sample_id", "FS-SAMPLE")
@@ -107,10 +107,10 @@ def generate_analysis_pdf(analysis_data: Dict[str, Any], lang: str = "en") -> st
 
     elements = []
 
-    # 1. Header Section: FeedShield Branding + Sample ID & Date
+    # 1. Header Section: PashuPoshan Branding + Sample ID & Date
     header_data = [
         [
-            Paragraph("<b>FeedShield</b> · Feed & Silage Intelligence", title_style),
+            Paragraph("<b>PashuPoshan</b> · Feed & Silage Intelligence", title_style),
             Paragraph(f"<b>Certificate ID:</b> {sample_id}<br/><b>Generated:</b> {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}", tagline_style),
         ],
         [
@@ -277,7 +277,7 @@ def generate_analysis_pdf(analysis_data: Dict[str, Any], lang: str = "en") -> st
 
     # 7. Regulatory & Scientific Disclaimer (Mandatory per Claims Policy)
     disclaimer_text = (
-        "<b>SCIENTIFIC & LEGAL DISCLAIMER:</b> FeedShield provides rapid AI-enabled screening, estimation, "
+        "<b>SCIENTIFIC & LEGAL DISCLAIMER:</b> PashuPoshan provides rapid AI-enabled screening, estimation, "
         "and decision support. Screening results do not replace formal laboratory wet-chemistry analysis (e.g. Kjeldahl, HPLC). "
         "Any suspected adulteration, toxicosis, or out-of-domain sample must be referred to an accredited laboratory for confirmatory testing."
     )

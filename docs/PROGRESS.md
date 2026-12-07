@@ -107,3 +107,9 @@ Last updated: Phase G Complete (Final Audit & Delivery)
 - Executed automated horizontal overflow sweep (`e2e/overflow_matrix.spec.ts`): 36/36 test cases passed (100% pass rate).
 - Audited production build with Google Lighthouse 13.5.0: Home (A11y: 98, SEO: 100), Result (A11y: 93), Hero Demo (A11y: 95, SEO: 100).
 - Authored evaluator checklist in `docs/MANUAL_CHECKS.md` and comprehensive release report in `docs/FINAL_AUDIT_REPORT.md`.
+
+## Repository documentation
+
+Corrected the clone URL and setup sequence, documented simulated sensor and spectral inputs, and linked sample provenance, laboratory validation and the seeded roles. The claims check is part of documentation verification. Field validation remains open as described in the validation plan.
+
+Aligned the public API title, report text and design examples with the current PashuPoshan name. The brand check now detects the retired display name. Existing report filenames and storage identifiers are preserved.

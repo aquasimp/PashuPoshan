@@ -1,5 +1,5 @@
 version: "1.0.0"
-description: "FeedShield Scientific Silage Quality & Fermentation Risk Rules"
+description: "PashuPoshan Scientific Silage Quality & Fermentation Risk Rules"
 last_updated: "2026-09-30"
 
 crop_ph_benchmarks:

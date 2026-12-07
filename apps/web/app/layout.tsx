@@ -79,10 +79,10 @@ export default function RootLayout({
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/sw.js').then(
                     function(registration) {
-                      console.log('FeedShield SW registered:', registration.scope);
+                      console.log('PashuPoshan SW registered:', registration.scope);
                     },
                     function(err) {
-                      console.log('FeedShield SW registration failed:', err);
+                      console.log('PashuPoshan SW registration failed:', err);
                     }
                   );
                 });

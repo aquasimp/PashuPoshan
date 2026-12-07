@@ -1,95 +1,35 @@
-# PashuPoshan — AI-Powered Feed & Silage Intelligence
+# PashuPoshan
 
-> **SIH 2026 · Problem Statement SIH26111**  
-> *Smart AI-Enabled Rapid Feed and Silage Quality Testing System for Dairy Farmers*  
-> Ministry of Fisheries, Animal Husbandry & Dairying · Department of Animal Husbandry & Dairying  
-> **Tagline:** *Test. Understand. Act.*
+A feed and silage screening prototype for dairy farmers, cooperatives and advisers. A sample record brings together a photograph, observations and any available measurements. The report distinguishes measured inputs from model estimates and flags cases that need laboratory confirmation.
 
----
+Smart India Hackathon 2026 · SIH26111
 
-## 🌾 Overview
+## Follow a sample
 
-**PashuPoshan** is a rapid screening, measurement, prediction, and decision-support platform designed for Indian dairy farmers and rural milk cooperatives. By combining on-device computer vision, portable Near-Infrared (NIR) chemometrics, digital probe telemetry, and an expert silage fermentation risk engine, PashuPoshan empowers farmers to detect spoilage, prevent mycotoxicosis, verify feed purity, and optimize milk yield.
+Start with a farmer account, record a sample and inspect the evidence shown beside the result. The prototype includes simulated sensor inputs and models trained on synthetic spectra. Its model scores describe those experiments. Field validation needs paired farm samples and laboratory reference measurements.
 
-PashuPoshan strictly enforces the **Honesty Policy**: every prediction carries an `<EvidenceTag>` (`DETECTED`, `PREDICTED`, `ESTIMATED`, `USER-ENTERED`, `SENSOR-MEASURED`, `DEMO`), an uncertainty interval, an applicability domain check, and clear laboratory referral when out-of-domain.
+![PashuPoshan sample walkthrough](qa/polish/polish_en_dark_hero_demo_1440x900.png)
 
----
+## Run the demo
 
-## 🚀 Key Features
+Use Python, Node.js and pnpm. Clone the project, then run the installation steps with a Python virtual environment active.
 
-* **📱 Mobile-First Offline PWA:** Complete silage quality evaluation and image quality checks operate without internet in the field. Local storage via Dexie / IndexedDB with automatic sync diffing.
-* **🧪 Multimodal Late Fusion:** Independent processing of RGB imagery, NIR diffuse reflectance spectra, and digital probes (pH, temperature) unified under the **Worst Supported Hazard** safety principle.
-* **🛡️ Expert Silage Risk Engine:** Interprets fermentation risks (air ingress, heating rate, secondary fermentation, mold risk) based on crop type and moisture context, with 100% parity between Python and TypeScript.
-* **🔒 Cryptographic Traceability:** Unique `FS-YYYYMMDD-XXXX` sample IDs with HMAC-SHA256 signatures, public QR verification (Verified / Unverified / Tampered), and downloadable bilingual PDF certificates.
-* **🗣️ Vernacular & Voice-Enabled:** Full support for English, Hindi (हिन्दी), and Hinglish with Web Speech API audio readout of advisories.
-* **👥 4-Tier Role-Based Access Control:** Dedicated interfaces for `Farmer`, `Cooperative Manager`, `Veterinarian`, and `Admin`.
-
----
-
-## 🛠️ Technology Stack
-
-* **Frontend (`apps/web`):** Next.js 14 App Router, TypeScript, Tailwind CSS, Framer Motion, Lucide icons, Recharts, Dexie.js, next-intl, Vitest.
-* **Backend (`apps/api`):** Python 3.11, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, ReportLab, PyJWT / Passlib (Bcrypt).
-* **Machine Learning (`ml/`):** scikit-learn (PLSR, SVR, Random Forest, Isolation Forest), OpenCV, NumPy, SciPy.
-* **Database:** SQLite (local development and demo) & PostgreSQL (production via Docker).
-
----
-
-## ⚡ Quick Start
-
-### 1. Prerequisites
-* Python 3.11+ (or `uv`)
-* Node.js v18+ and `pnpm` (or `npm`)
-
-### 2. Installation
 ```bash
-# Clone the repository
-git clone https://github.com/your-org/feedshield.git
-cd feedshield
-
-# Install web dependencies
+git clone https://github.com/aquasimp/PashuPoshan.git
+cd PashuPoshan
+cp .env.example .env
 pnpm install
-
-# Install python dependencies
-pip install -r apps/api/requirements.txt
-```
-
-### 3. Initialize Demo Environment
-```bash
-# Train chemometric models & generate model cards
+python -m pip install -r apps/api/requirements.txt
 python ml/train.py
-
-# Seed database with demo accounts & farm records
 python tools/seed/seed_data.py
 ```
 
-### 4. Run Development Servers
-```bash
-# Terminal 1: Backend API (port 8000)
-uvicorn apps.api.app.main:app --reload --port 8000
+Start the API with `python -m uvicorn apps.api.app.main:app --reload --port 8000`. In a second terminal at the root, start the web app with `pnpm --filter web dev` and open [localhost:3000](http://localhost:3000). The [seed script](tools/seed/seed_data.py) defines the four demo roles and their local sign-in details.
 
-# Terminal 2: Web PWA (port 3000)
-pnpm --filter web dev
-```
+## Evidence and checks
 
-Visit [http://localhost:3000](http://localhost:3000) to access PashuPoshan.
+- [Data sources](docs/DATA_SOURCES.md) and [model limitations](docs/MODEL_LIMITATIONS.md) describe the provenance of each input.
+- [The demo guide](docs/DEMO_SCRIPT.md) walks through sample capture, interpretation and referral.
+- Run `python ml/claims_lint.py` to check the project's evidence wording, `python -m pytest apps/api/tests ml/tests` for the backend, and `pnpm --filter web test:run` for the web app.
 
----
-
-## 🔑 Demo Credentials
-
-| Role | Email | Password | Primary Interface |
-|---|---|---|---|
-| **Farmer** | `farmer@feedshield.in` | `Farmer@123` | Mobile-first test flow, voice advisory, QR |
-| **Coop Manager** | `manager@feedshield.in` | `Manager@123` | Multi-farmer batches, bunker monitoring |
-| **Veterinarian** | `vet@feedshield.in` | `Vet@123` | Spectral evidence, clinical overrides |
-| **Admin** | `admin@feedshield.in` | `Admin@123` | Model performance, data collection |
-
----
-
-## 📜 Claims Policy & Honesty Enforcement
-
-PashuPoshan code, documentation, and user interfaces are guarded by a continuous integration claims linter (`ml/claims_lint.py`). Run the linter anytime via:
-```bash
-python ml/claims_lint.py
-```
+[Architecture](docs/ARCHITECTURE.md) · [Hardware and simulator scope](docs/HARDWARE.md) · [Validation plan](docs/VALIDATION_PLAN.md)

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-FeedShield Brand & Canonical Identity Linter (Section 13)
+Check public-facing PashuPoshan names.
 Verifies that all user-facing code, locales, and components use the canonical
-product name "FeedShield" and not legacy "PashuPoshan", with an explicit allowlist
+product name "PashuPoshan" and report the legacy "FeedShield", with an explicit allowlist
 for backward-compatible database migrations and storage aliases.
 """
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -58,19 +59,19 @@ def main():
                 try:
                     with open(file_path, "r", encoding="utf-8") as f:
                         for line_no, line in enumerate(f, start=1):
-                            if "PashuPoshan" in line:
+                            if re.search(r"\bFeedShield\b", line):
                                 violations.append((rel_path, line_no, line.strip()))
                 except Exception as e:
                     print(f"Error reading {rel_path}: {e}")
 
     print(f"Brand lint: scanned {scanned_count} user-facing files.")
     if violations:
-        print(f"[FAIL] Found {len(violations)} brand violations (PashuPoshan in user-facing code):")
+        print(f"[FAIL] Found {len(violations)} brand violations (legacy FeedShield name in user-facing code):")
         for f, l, content in violations:
             print(f"  - {f}:{l} -> {content}")
         return 1
     else:
-        print("[PASS] Brand lint passed: All user-facing files strictly use canonical FeedShield identity.")
+        print("[PASS] Brand lint passed: No legacy product names found in the scanned files.")
         return 0
 
 if __name__ == "__main__":

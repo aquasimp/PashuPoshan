@@ -41,3 +41,9 @@ test-results/
 playwright-report/
 
 .vercel
+
+# Android signing & build artifacts
+*.jks
+*.keystore
+key.properties
+*.apk

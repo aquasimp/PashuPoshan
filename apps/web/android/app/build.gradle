@@ -16,22 +16,31 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Supply release keystore and credentials via environment variables (never commit .jks files).
+    def releaseKeystoreFile = file('pashuposhan-release.jks')
+    def releaseStorePassword = System.getenv("PASHUPOSHAN_STORE_PASSWORD") ?: ""
+    def releaseKeyPassword = System.getenv("PASHUPOSHAN_KEY_PASSWORD") ?: ""
+    def hasReleaseSigning = releaseKeystoreFile.exists() && releaseStorePassword && releaseKeyPassword
+
     signingConfigs {
         release {
-            storeFile file('pashuposhan-release.jks')
-            storePassword 'PashuPoshanRelease2026'
-            keyAlias 'pashuposhan'
-            keyPassword 'PashuPoshanRelease2026'
+            storeFile releaseKeystoreFile
+            storePassword releaseStorePassword
+            keyAlias System.getenv("PASHUPOSHAN_KEY_ALIAS") ?: 'pashuposhan'
+            keyPassword releaseKeyPassword
             v1SigningEnabled true
             v2SigningEnabled true
         }
     }
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+    }
     }
 }
 

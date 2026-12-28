@@ -43,13 +43,13 @@ pnpm --filter web test:run
 
 An Android release keystore (`apps/web/android/app/pashuposhan-release.jks`) and hardcoded signing passwords were previously committed in git history. This branch removes the keystore file from the working tree and reads `PASHUPOSHAN_STORE_PASSWORD`, `PASHUPOSHAN_KEY_PASSWORD`, and optional `PASHUPOSHAN_KEY_ALIAS` from environment variables in `apps/web/android/app/build.gradle`. The previously committed keystore must be treated as compromised and rotated; do not reuse it for release signing.
 
-## Honest limitations
+## What does not work yet (or is mocked)
 
 - **Synthetic-only ML benchmarks:** All metrics in `ml/metrics/model_registry_summary.json` come from clean synthetic Gaussian spectra (`ml/synthetic/generator.py`), not field samples. SVR overfits synthetic data (`R² = 0.9999` on dry matter), while PLSR gets negative `R²` on several individual crops (for example, dry matter `compound_feed = -2.41`, `green_fodder = -15.80`).
 - **Disconnected field pipelines:** Real field NIR, Indian feed RGB, and urea assay models are not connected in `/analyze`.
 - **Mocked and hardcoded endpoints:** `apps/web/app/verify/[id]/VerifyClient.tsx` simulates verification client-side without calling the API (and Next.js static export limits routes to `generateStaticParams`). `/analytics/trends` returns simulated 7-day data, `/analyses/{id}/explain` returns fixed band descriptions, and `/health` hardcodes `"database": "connected"`.
 - **Traceability and access control gaps:** `compute_result_hash()` in `apps/api/app/services/traceability_service.py` hashes only ID, risk, decision, and prediction count (excluding prediction values). `POST /reports/{analysis_id}/pdf` has no authentication dependency, and several sample/analysis endpoints lack per-owner checks.
-- **Deployment and naming drift:** `apps/web/lib/api.ts` and `apps/web/app/download/page.tsx` hardcode `https://pashuposhann.vercel.app/api/v1` (no API deployment exists at that Vercel host). Legacy `FeedShield` identifiers remain in code (e.g., `FeedShieldLocalDB`, `FeedShield_Report_*.pdf`).
-- **Repo hygiene:** `apps/web/public/PashuPoshan.apk` (~5.4 MB) and ~98.6 MB of `qa/` screenshots remain tracked. No `LICENSE` file or CI workflow is present.
+- **Deployment and naming drift:** `apps/web/lib/api.ts` hardcodes `https://pashuposhann.vercel.app/api/v1` (no API deployment exists at that Vercel host), and `apps/web/app/download/page.tsx` hardcodes `https://pashuposhann.vercel.app/PashuPoshan.apk`. Legacy `FeedShield` identifiers remain in code (e.g., `FeedShieldLocalDB`, `FeedShield_Report_*.pdf`).
+- **Repo hygiene:** `apps/web/public/PashuPoshan.apk` (~5.4 MB) and ~98.6 MB of `qa/` screenshots remain tracked. There is no `LICENSE` or CI setup.
 
 Supporting notes: [data sources](docs/DATA_SOURCES.md), [model limitations](docs/MODEL_LIMITATIONS.md), [validation plan](docs/VALIDATION_PLAN.md), [architecture](docs/ARCHITECTURE.md).

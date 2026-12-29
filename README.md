@@ -1,6 +1,10 @@
 # PashuPoshan (SIH26111)
 
-Dairy feed and silage screening prototype built for Smart India Hackathon 2026 (Problem Statement 26111). Farmers, cooperatives, and veterinarians capture a sample record with optional images, observations, and simulated sensor measurements, then review a risk-graded advisory alongside the evidence provenance.
+An offline-first prototype for recording dairy feed samples. Capture a sample, inspect its simulated measurements and see which rules produced a risk label. Built for Smart India Hackathon 2026, problem 26111.
+
+**Research demo with synthetic data.** The estimates have no field validation. Use the fixtures to explore the workflow and keep real feeding decisions outside this demo.
+
+[Example cases](ml/tests/golden/silage_cases.json) · [Model limitations](docs/MODEL_LIMITATIONS.md) · [Validation plan](docs/VALIDATION_PLAN.md)
 
 ![PashuPoshan sample walkthrough](qa/polish/polish_en_dark_hero_demo_1440x900.png)
 
@@ -43,13 +47,10 @@ pnpm --filter web test:run
 
 An Android release keystore (`apps/web/android/app/pashuposhan-release.jks`) and hardcoded signing passwords were previously committed in git history. This branch removes the keystore file from the working tree and reads `PASHUPOSHAN_STORE_PASSWORD`, `PASHUPOSHAN_KEY_PASSWORD`, and optional `PASHUPOSHAN_KEY_ALIAS` from environment variables in `apps/web/android/app/build.gradle`. The previously committed keystore must be treated as compromised and rotated; do not reuse it for release signing.
 
-## What does not work yet (or is mocked)
+## What the demo measures
 
-- **Synthetic-only ML benchmarks:** All metrics in `ml/metrics/model_registry_summary.json` come from clean synthetic Gaussian spectra (`ml/synthetic/generator.py`), not field samples. SVR overfits synthetic data (`R² = 0.9999` on dry matter), while PLSR gets negative `R²` on several individual crops (for example, dry matter `compound_feed = -2.41`, `green_fodder = -15.80`).
-- **Disconnected field pipelines:** Real field NIR, Indian feed RGB, and urea assay models are not connected in `/analyze`.
-- **Mocked and hardcoded endpoints:** `apps/web/app/verify/[id]/VerifyClient.tsx` simulates verification client-side without calling the API (and Next.js static export limits routes to `generateStaticParams`). `/analytics/trends` returns simulated 7-day data, `/analyses/{id}/explain` returns fixed band descriptions, and `/health` hardcodes `"database": "connected"`.
-- **Traceability and access control gaps:** `compute_result_hash()` in `apps/api/app/services/traceability_service.py` hashes only ID, risk, decision, and prediction count (excluding prediction values). `POST /reports/{analysis_id}/pdf` has no authentication dependency, and several sample/analysis endpoints lack per-owner checks.
-- **Deployment and naming drift:** `apps/web/lib/api.ts` hardcodes `https://pashuposhann.vercel.app/api/v1` (no API deployment exists at that Vercel host), and `apps/web/app/download/page.tsx` hardcodes `https://pashuposhann.vercel.app/PashuPoshan.apk`. Legacy `FeedShield` identifiers remain in code (e.g., `FeedShieldLocalDB`, `FeedShield_Report_*.pdf`).
-- **Repo hygiene & license:** `apps/web/public/PashuPoshan.apk` (~5.4 MB) and ~98.6 MB of `qa/` screenshots remain tracked, and there is no CI setup. Licensed under [Apache-2.0](LICENSE).
+The [synthetic generator](ml/synthetic/generator.py) creates the spectra behind the benchmark. Strong scores on those samples provide no evidence of accuracy on farms. Some crop-specific models have negative R². The analysis route has no connected field NIR, RGB or urea assay models.
 
-Supporting notes: [data sources](docs/DATA_SOURCES.md), [model limitations](docs/MODEL_LIMITATIONS.md), [validation plan](docs/VALIDATION_PLAN.md), [architecture](docs/ARCHITECTURE.md).
+Verification, trends and parts of the explanations use simulated responses. Report downloads and ownership checks need access controls. The traceability hash omits individual prediction values. Use a local instance with sample records and set `NEXT_PUBLIC_API_URL` to your own API ending in `/api/v1` for any hosted build. The default hosted URL has no deployed API.
+
+[Screening checks](.github/workflows/checks.yml) · [Data sources](docs/DATA_SOURCES.md) · [Architecture](docs/ARCHITECTURE.md) · [Apache-2.0](LICENSE)

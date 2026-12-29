@@ -1,0 +1,19 @@
+name: Screening checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest pyyaml
+      - run: python ml/claims_lint.py
+      - run: python -m pytest ml/tests/test_silage_golden.py -q

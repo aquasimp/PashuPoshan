@@ -42,7 +42,7 @@ def list_registered_models(
                 except Exception as e:
                     print(f"Warning reading metric file {json_file}: {e}")
 
-    # Explicit Field Validation Statuses per Section 13 of Prompt
+    # Field validation statuses
     field_validation_status = [
         {
             "target": "Field NIR Moisture / Dry Matter",

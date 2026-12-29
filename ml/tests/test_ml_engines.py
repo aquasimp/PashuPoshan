@@ -35,7 +35,7 @@ def test_applicability_domain_in_domain_and_invalid():
     assert len(invalid_envelopes) == 4
     for env in invalid_envelopes:
         assert env["applicability_domain"] == "INVALID"
-        # Must return null value per CLAUDE.md Section 0.6
+        # Out-of-domain inputs must return null
         assert env["value"] is None
         assert "laboratory confirmation recommended" in env["message"]
 

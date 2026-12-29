@@ -264,7 +264,7 @@ function ProcessingContent() {
 
   return (
     <main className="flex-1 max-w-xl w-full mx-auto px-4 py-12 flex flex-col justify-center items-center space-y-8">
-      {/* Central Rotating Shield Icon with Liquid Glass Specular Shine */}
+      {/* Processing shield icon */}
       <div className="relative">
         <div className="w-24 h-24 rounded-3xl glass-card border-2 border-forest/30 dark:border-emerald-500/40 flex items-center justify-center text-forest dark:text-emerald-400 shadow-float">
           <ShieldCheck className="w-12 h-12 text-forest dark:text-emerald-400 animate-pulse" />

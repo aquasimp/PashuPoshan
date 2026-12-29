@@ -331,7 +331,7 @@ export default function ModelRegistryPage() {
           </div>
         )}
 
-        {/* Section 13: Real Field Validation Status (Pending) */}
+        {/* Real field validation status (pending) */}
         <div className="space-y-4 pt-4">
           <div className="flex items-center justify-between">
             <div>
@@ -347,7 +347,7 @@ export default function ModelRegistryPage() {
             </span>
           </div>
 
-          {/* Section 11 Item 7: Mandatory 4 Localized Pending Chips */}
+          {/* Pending validation status chips */}
           <div className="flex flex-wrap items-center gap-2 pt-1 pb-1">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30">
               {t("models.pending.realFieldNir")}

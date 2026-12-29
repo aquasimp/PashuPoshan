@@ -240,7 +240,7 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 2. Liquid Glass Primitives (Section 4) */}
+        {/* Glass primitives */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-display font-semibold text-ink-1">
@@ -296,7 +296,7 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 3. Liquid Glass Buttons (Section 5.2) */}
+        {/* Button variants */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-display font-semibold text-ink-1">
@@ -398,7 +398,7 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 7. Liquid Glass Product Carousel */}
+        {/* Product carousel */}
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>

@@ -186,7 +186,7 @@ def attach_sample_spectrum(
     if not sample:
         raise HTTPException(status_code=404, detail="Sample not found")
 
-    # Enforce Section 0.10 NIR sample handling fields
+    # Enforce NIR sample handling fields
     spectrum = Spectrum(
         sample_id=sample.id,
         device_id=request.device_id,

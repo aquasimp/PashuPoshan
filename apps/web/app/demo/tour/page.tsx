@@ -177,7 +177,7 @@ export default function GuidedTourPage() {
           ))}
         </div>
 
-        {/* Central Tour Slide Card with Liquid Glass Elevation */}
+        {/* Tour slide card */}
         <div className="glass-card-hero rounded-3xl p-6 sm:p-9 border border-forest/15 dark:border-white/10 shadow-float space-y-6">
           <div className="space-y-2">
             <span className="text-xs font-mono font-bold px-3.5 py-1 rounded-full bg-forest/10 dark:bg-emerald-500/15 text-forest dark:text-emerald-300">

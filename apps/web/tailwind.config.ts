@@ -11,7 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // FeedShield Semantic Design System Tokens (Section 4.2)
+        // Semantic design system tokens
         "bg-0": "var(--bg-0)",
         "bg-1": "var(--bg-1)",
         "glass-1": "var(--glass-1)",

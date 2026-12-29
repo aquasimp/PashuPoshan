@@ -145,7 +145,7 @@ function ResultContent() {
         </Link>
       </div>
 
-      {/* Hero Quality Result Card with Liquid Glass Elevation */}
+      {/* Quality result card */}
       <div className="relative overflow-hidden rounded-3xl glass-card-hero border border-forest/15 dark:border-white/10 p-6 sm:p-9 shadow-float space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">

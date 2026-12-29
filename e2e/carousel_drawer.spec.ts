@@ -93,7 +93,7 @@ test.describe("Carousel and SmoothDrawer E2E Integration Suite", () => {
     await page.goto("/design-system", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(600);
 
-    // Section 7 Product Carousel component
+    // Product carousel component
     const section7 = page.getByText("7. Product Carousel Component");
     await section7.scrollIntoViewIfNeeded();
     await expect(section7).toBeVisible();
@@ -111,7 +111,7 @@ test.describe("Carousel and SmoothDrawer E2E Integration Suite", () => {
     // Switch back to Standard
     await page.getByRole("button", { name: "Standard / Multi-lang" }).click();
 
-    // Section 8 Smooth Bottom-Sheet Drawer
+    // Bottom-sheet drawer
     await expect(page.getByText("8. Smooth Bottom-Sheet Drawer Component")).toBeVisible();
 
     // Click Open Generic SmoothDrawer

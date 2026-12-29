@@ -159,7 +159,7 @@ export default function FarmerHomePage() {
           </div>
         </div>
 
-        {/* Hero 1-Tap CTA Section with Liquid Glass Specular Styling */}
+        {/* Hero CTA section */}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest via-forest to-deep dark:from-[#0a1711] dark:via-[#0e2118] dark:to-[#050b08] text-white p-6 sm:p-9 shadow-float border border-forest-border/40 dark:border-emerald-500/20">
           {/* Subtle Ambient Radial Highlight */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-400/10 dark:bg-emerald-400/5 rounded-full blur-3xl pointer-events-none" />

@@ -2,7 +2,7 @@
 """
 PashuPoshan Claims & Scientific Honesty Linter.
 Scans all i18n bundles, templates, UI components, and reports for forbidden claims
-per CLAUDE.md Section 0.7.
+against the forbidden claims list.
 """
 
 import sys
@@ -15,9 +15,6 @@ FORBIDDEN_FILE = ROOT_DIR / "ml" / "claims_forbidden.txt"
 EXEMPT_PATHS = {
     "ml/claims_forbidden.txt",
     "ml/claims_lint.py",
-    "CLAUDE.md",
-    "AGENTS.md",
-    "FeedShield_Build_Pack.md",
     "docs/KNOWN_GAPS.md",
     ".git",
     "node_modules",
@@ -93,7 +90,7 @@ def run_lint():
         print("The following forbidden marketing or unscientific claims were detected:")
         for rel_path, phrase in violations:
             print(f"  * [{rel_path}] matched forbidden phrase: '{phrase}'")
-        print("\nPlease reword these statements to adhere to CLAUDE.md Section 0.7.")
+        print("\nPlease reword these statements to comply with the claims policy.")
         sys.exit(1)
     else:
         print("[PASS] Claims Lint Passed: All scanned files comply with the PashuPoshan Claims Policy.")

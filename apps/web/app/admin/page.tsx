@@ -150,7 +150,7 @@ export default function AdminCommandPage() {
           </div>
         </div>
 
-        {/* Global Synthetic Demo Banner per Section 0.7 */}
+        {/* Synthetic demo banner */}
         <div className="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center justify-between text-xs text-amber-900 dark:text-amber-300 backdrop-blur-md">
           <div className="flex items-center gap-2.5">
             <Info className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
@@ -199,7 +199,7 @@ export default function AdminCommandPage() {
           </div>
         </div>
 
-        {/* Model Registry & Calibration Metrics (Section 0.10) */}
+        {/* Model registry and calibration metrics */}
         <div className="glass-card-hero rounded-3xl p-6 border border-bone dark:border-dark-border shadow-card space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>

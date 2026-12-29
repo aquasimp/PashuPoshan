@@ -156,7 +156,7 @@ function AdvisoryContent() {
         </div>
       </div>
 
-      {/* Voice Guidance Readout Player Card with Liquid Glass */}
+      {/* Voice guidance readout card */}
       <div className="glass-surface-2 rounded-3xl p-5 sm:p-6 border border-edge shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-forest/10 dark:bg-emerald-500/10 border border-forest/20 dark:border-emerald-500/20 flex items-center justify-center text-forest dark:text-emerald-400 shrink-0">

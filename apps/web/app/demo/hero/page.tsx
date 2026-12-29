@@ -251,7 +251,7 @@ export default function HeroDemoPage() {
           })}
         </div>
 
-        {/* Active Scenario Live Card with Liquid Glass Elevation */}
+        {/* Active scenario card */}
         <div className="glass-card-hero rounded-3xl p-6 sm:p-8 border-2 border-forest/20 dark:border-emerald-500/30 shadow-float space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
